@@ -5,6 +5,8 @@ from app.database.connection import Base, engine
 from app.models import Role, User, Student
 from alembic import context
 
+# maintains database schema changes over time.
+
 target_metadata = Base.metadata
 
 # this is the Alembic Config object, which provides

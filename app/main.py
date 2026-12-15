@@ -1,12 +1,25 @@
+
 from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from app.database.connection import get_db
+from app.api.v1.student_routes import router as student_router
+from app.api.v1.auth_routes import router as auth_router
 
 app = FastAPI(
     title="Student Review System",
     version="1.0.0"
+)
+
+# Register API routers
+app.include_router(
+    auth_router
+)
+
+app.include_router(
+    student_router,
+    prefix="/api/v1"
 )
 
 
