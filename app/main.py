@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from app.database.connection import get_db
 from app.api.v1.student_routes import router as student_router
 from app.api.v1.auth_routes import router as auth_router
+from app.api.v1.student_review_routes import router as student_review_router
 
 app = FastAPI(
     title="Student Review System",
@@ -22,6 +23,10 @@ app.include_router(
     prefix="/api/v1"
 )
 
+app.include_router(
+    student_review_router,
+    prefix="/api/v1/reviews"
+)
 
 @app.get("/")
 def home():
